@@ -1,0 +1,14 @@
+{
+  "name": "auto-print",
+  "version": "1.1.1",
+  "description": "Chrome / Edge 浏览器插件，用于将后台管理系统中批量打开的详情页导出为 PDF，并根据页面 HTML 字段自动命名文件。",
+  "main": "background.js",
+  "scripts": {
+    "pack": "powershell -ExecutionPolicy Bypass -File scripts/pack.ps1",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["chrome-extension", "pdf", "batch-export", "sap-fiori"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Print 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Auto Print 设置</h1>
+      <p>配置详情页识别规则与 PDF 文件名提取方式</p>
+    </header>
+
+    <form id="configForm">
+      <section>
+        <h2>页面匹配</h2>
+        <div class="field">
+          <label for="urlPattern">URL 匹配规则（正则或包含字符串）</label>
+          <input type="text" id="urlPattern" placeholder="例如: /detail/ 或 detail\?id=" />
+          <small>只有 URL 匹配此规则的标签页才会出现在导出列表中。留空则匹配当前窗口所有普通网页。</small>
+        </div>
+      </section>
+
+      <section>
+        <h2>文件名提取</h2>
+        <div class="field">
+          <label for="extractionMode">提取方式</label>
+          <select id="extractionMode">
+            <option value="label">按标签文本（无 class/id 时推荐）</option>
+            <option value="css">CSS 选择器</option>
+          </select>
+        </div>
+
+        <div id="labelFields">
+          <div class="field">
+            <label for="filenameLabel">标签文本</label>
+            <input type="text" id="filenameLabel" placeholder="例如: BTP Ticket Number" />
+            <small>
+              填写页面上显示的标签名（不含冒号）。插件会在 DOM 中查找该文本，并提取其后的值。
+              例如标签为 <code>BTP Ticket Number:</code> 时填写 <code>BTP Ticket Number</code>，可得到 <code>10685499.pdf</code>。
+              若找不到标签、值为空或为 <code>-</code> 等无效内容，将自动随机命名（如 <code>export_143052_a1b2c3d4.pdf</code>）。
+            </small>
+          </div>
+        </div>
+
+        <div id="cssFields" class="hidden">
+          <div class="field">
+            <label for="filenameSelector">CSS 选择器或元素 ID</label>
+            <input type="text" id="filenameSelector" placeholder="#application-...--btpTicketNumberSmartField-text" />
+            <small>
+              可填完整 CSS 选择器，或只填 ID（无需加 <code>#</code>）。<br />
+              SAP 示例：<code>application-zdecision-component---ObjectPage--btpTicketNumberSmartField-text</code>
+            </small>
+          </div>
+          <div class="field">
+            <label for="filenameAttribute">取值方式</label>
+            <select id="filenameAttribute">
+              <option value="text">文本内容 (textContent)</option>
+              <option value="html">HTML 内容</option>
+              <option value="title">title 属性</option>
+              <option value="value">value 属性</option>
+              <option value="data-id">data-id 属性</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="filenameTemplate">文件名模板</label>
+          <input type="text" id="filenameTemplate" value="{value}.pdf" />
+          <small>
+            可用变量：<code>{value}</code> 提取的字段值，
+            <code>{title}</code> 标签页标题，
+            <code>{date}</code> 日期，
+            <code>{time}</code> 时间，
+            <code>{tabId}</code> 标签 ID
+          </small>
+        </div>
+      </section>
+
+      <section>
+        <h2>PDF 导出选项</h2>
+        <div class="field">
+          <label for="scrollSelector">滚动容器（CSS 选择器或 ID）</label>
+          <input type="text" id="scrollSelector" placeholder='[id$="--page-opwrapper"]' />
+          <small>
+            SAP Fiori Object Page 的滚动通常在此元素上。可填选择器或完整 ID（无需 <code>#</code>）。<br />
+            示例：<code>application-POAmendment-zdecision-component---ObjectPage--page-opwrapper</code><br />
+            插件会先<strong>展开此容器</strong>再一次性截图（业界标准方案），失败时才回退到逐帧拼接。
+          </small>
+        </div>
+        <div class="field">
+          <label for="captureMode">导出方式</label>
+          <select id="captureMode">
+            <option value="screenshot">屏幕截图（推荐，适合 SAP 页面）</option>
+            <option value="print">矢量打印（文字可选中，样式可能变化）</option>
+          </select>
+          <small>SAP / Fiori 页面请使用「屏幕截图」。导出时会先展开滚动容器再截图，失败时自动逐帧拼接。</small>
+        </div>
+        <div class="field">
+          <label for="imageQuality">截图质量 (50-100)</label>
+          <input type="number" id="imageQuality" min="50" max="100" value="90" />
+          <small>仅「屏幕截图」模式生效。数值越高质量越好，文件越大。</small>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">保存设置</button>
+        <span id="saveStatus" class="save-status"></span>
+      </div>
+    </form>
+
+    <section class="help">
+      <h2>使用步骤</h2>
+      <ol>
+        <li>在列表页批量打开详情页（新标签页）</li>
+        <li>等待所有详情页加载完成</li>
+        <li>点击浏览器工具栏上的插件图标</li>
+        <li>勾选要导出的标签页，点击「导出选中为 PDF」</li>
+      </ol>
+      <p class="note">
+        导出时浏览器顶部可能短暂出现「正在受到自动测试软件的控制」提示，导出完成后会自动消失。
+        默认使用「屏幕截图」模式，PDF 样式与浏览器中看到的完全一致（文字不可选中）。
+      </p>
+    </section>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

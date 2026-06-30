@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Print</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>批量导出 PDF</h1>
+    <a href="#" id="openOptions" title="打开设置">⚙</a>
+  </header>
+
+  <div id="configHint" class="hint warning hidden">
+    请先在<a href="#" id="openOptions2">设置页</a>配置 URL 匹配规则和文件名选择器
+  </div>
+
+  <div class="toolbar">
+    <label class="checkbox-label">
+      <input type="checkbox" id="selectAll" checked />
+      全选
+    </label>
+    <button id="refreshBtn" class="btn secondary">刷新</button>
+  </div>
+
+  <ul id="tabList" class="tab-list"></ul>
+
+  <div id="emptyState" class="empty hidden">
+    当前窗口没有匹配的详情页标签<br />
+    <small>请打开详情页，或检查设置中的 URL 匹配规则</small>
+  </div>
+
+  <footer>
+    <div id="status" class="status"></div>
+    <button id="exportBtn" class="btn primary" disabled>导出选中为 PDF</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
